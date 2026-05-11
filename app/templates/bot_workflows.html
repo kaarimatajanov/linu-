@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Bot workflows{% endblock %}
+{% block header %}Bot workflows{% endblock %}
+{% block content %}<div class="two-col"><section class="panel"><h2>Add bot command</h2><form class="stack-form" method="post"><label>Command<input name="command" placeholder="/faq" required></label><label>Response<textarea name="response" required></textarea></label><button class="primary-btn" type="submit">Save command</button></form></section><section class="panel"><h2>Configured workflows</h2><div class="table-like">{% for cmd in commands %}<div class="row-card"><strong>{{ cmd['command'] }}</strong><span>{{ cmd['response'] }}</span><em>{% if cmd['active'] %}active{% else %}disabled{% endif %}</em></div>{% endfor %}</div></section></div>{% endblock %}

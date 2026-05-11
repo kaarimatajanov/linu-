@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Messenger Pro{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Messenger <span>Pro</span></div>
+    <nav class="menu">
+      <a href="{{ url_for('messenger.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('messenger.channels') }}">Channels</a>
+      <a href="{{ url_for('messenger.roles') }}">Roles</a>
+      <a href="{{ url_for('messenger.moderation') }}">Moderation</a>
+      <a href="{{ url_for('messenger.bot_workflows') }}">Bot workflows</a>
+      <a href="{{ url_for('messenger.analytics') }}">Analytics</a>
+      {% if user and user['role'] == 'admin' %}
+      <a href="{{ url_for('admin.dashboard') }}" class="admin-link">Admin panel</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <div class="content-wrap">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Linux messaging platform</div>
+        <h1>{% block header %}Control center{% endblock %}</h1>
+      </div>
+      <div class="top-actions">
+        {% if user %}
+        <div class="userbox">
+          <strong>{{ user['full_name'] }}</strong>
+          <span>{{ user['role'] }}</span>
+        </div>
+        {% endif %}
+        <a class="ghost-btn" href="{{ url_for('messenger.logout') }}">Logout</a>
+      </div>
+    </header>
+    <main class="page">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-stack">{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}</div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

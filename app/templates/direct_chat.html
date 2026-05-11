@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Direct chat{% endblock %}
+{% block header %}Private chat with {{ peer['peer_name'] }}{% endblock %}
+{% block content %}
+<section class="panel chat-panel">
+  <div class="panel-head"><div><h2>Direct conversation</h2><p>Private communication between two users.</p></div></div>
+  <div class="messages-box">
+    {% for msg in messages %}
+    <div class="msg {% if msg['sender_name'] == user['full_name'] %}me{% endif %}">
+      <div class="msg-meta"><strong>{{ msg['sender_name'] }}</strong><span>{{ msg['created_at'] }}</span></div>
+      <div class="msg-body">{{ msg['content'] }}</div>
+      <div class="msg-status">Status: {{ msg['status'] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <form class="composer" method="post" action="{{ url_for('messenger.send_direct', chat_id=chat['id']) }}">
+    <textarea name="content" placeholder="Напишите личное сообщение" required></textarea>
+    <button class="primary-btn" type="submit">Send private message</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block header %}Admin Panel — Full Control{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card"><span>Total users</span><strong>{{ stats.users }}</strong></div>
+  <div class="stat-card"><span>Total messages</span><strong>{{ stats.messages }}</strong></div>
+  <div class="stat-card"><span>Channels</span><strong>{{ stats.channels }}</strong></div>
+  <div class="stat-card"><span>Open flags</span><strong>{{ stats.flagged }}</strong></div>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>User management</h2>
+    <div class="table-like">
+    {% for u in users %}
+    <div class="row-card vertical">
+      <div class="rowhead"><strong>{{ u['full_name'] }}</strong><span>@{{ u['username'] }}</span><em class="role-badge role-{{ u['role'] }}">{{ u['role'] }}</em></div>
+      <div class="inline-actions">
+        <form method="post" action="{{ url_for('admin.change_role', user_id=u['id']) }}">
+          <select name="role">
+            {% for r in ['admin','moderator','developer','operator'] %}
+            <option value="{{ r }}" {% if r == u['role'] %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+          </select>
+          <button class="ghost-btn" type="submit">Change role</button>
+        </form>
+        {% if u['role'] != 'admin' %}
+        <form method="post" action="{{ url_for('admin.delete_user', user_id=u['id']) }}">
+          <button class="danger-btn" type="submit" onclick="return confirm('Delete this user?')">Delete</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Channel management</h2>
+    <div class="table-like">
+    {% for ch in channels %}
+    <div class="row-card">
+      <div><strong># {{ ch['name'] }}</strong><span style="display:block;color:var(--muted)">{{ ch['msg_count'] }} messages · {{ ch['visibility'] }}</span></div>
+      <form method="post" action="{{ url_for('admin.delete_channel', channel_id=ch['id']) }}">
+        <button class="danger-btn" type="submit" onclick="return confirm('Delete this channel?')">Delete</button>
+      </form>
+    </div>
+    {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Action log</h2>
+  <div class="table-like">
+  {% for log in logs %}
+  <div class="row-card"><strong>{{ log['actor'] }}</strong><span>{{ log['action'] }}</span><em>{{ log['target'] }}</em><small>{{ log['created_at'] }}</small></div>
+  {% else %}
+  <div class="row-card"><span>No actions logged yet.</span></div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

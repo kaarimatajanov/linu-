@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  messenger:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - messenger_db:/app/instance
+      - messenger_uploads:/app/app/static/uploads
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+
+volumes:
+  messenger_db:
+  messenger_uploads:

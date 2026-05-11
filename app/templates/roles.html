@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Roles{% endblock %}
+{% block header %}Roles and access{% endblock %}
+{% block content %}<section class="panel"><h2>User roles</h2><div class="table-like">{% for item in users %}<div class="row-card"><strong>{{ item['full_name'] }}</strong><span>@{{ item['username'] }}</span><em>{{ item['role'] }}</em></div>{% endfor %}</div></section>{% endblock %}

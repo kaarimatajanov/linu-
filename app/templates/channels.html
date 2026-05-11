@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Channels{% endblock %}
+{% block header %}Channels and routing{% endblock %}
+{% block content %}<div class="two-col"><section class="panel"><h2>Create channel</h2><form class="stack-form" method="post"><label>Name<input name="name" required></label><label>Description<textarea name="description" required></textarea></label><label>Visibility<select name="visibility"><option value="team">team</option><option value="public">public</option><option value="restricted">restricted</option></select></label><button class="primary-btn" type="submit">Create</button></form></section><section class="panel"><h2>All channels</h2><div class="table-like">{% for channel in channels %}<div class="row-card"><strong># {{ channel['name'] }}</strong><span>{{ channel['description'] }}</span><em>{{ channel['visibility'] }}</em></div>{% endfor %}</div></section></div>{% endblock %}

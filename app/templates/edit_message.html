@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Edit message{% endblock %}
+{% block header %}Edit message{% endblock %}
+{% block content %}<section class="panel"><h2>Редактирование сообщения</h2><form class="stack-form" method="post"><label>Message text<textarea name="content" required>{{ message['content'] }}</textarea></label><button class="primary-btn" type="submit">Save changes</button></form></section>{% endblock %}

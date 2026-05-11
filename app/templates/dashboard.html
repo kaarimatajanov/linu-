@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block header %}Message sending, channels and direct chats{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card"><span>Users</span><strong>{{ stats.users }}</strong></div>
+  <div class="stat-card"><span>Messages</span><strong>{{ stats.messages }}</strong></div>
+  <div class="stat-card"><span>Channels</span><strong>{{ stats.channels }}</strong></div>
+  <div class="stat-card"><span>Flagged</span><strong>{{ stats.flagged }}</strong></div>
+</div>
+<div class="dashboard-grid four-col">
+  <section class="panel"><h2>Channels</h2><div class="channel-list">{% for channel in channels %}<a class="channel-item {% if channel['id'] == active_channel_id %}active{% endif %}" href="{{ url_for('messenger.dashboard', channel_id=channel['id']) }}"><strong># {{ channel['name'] }}</strong><span>{{ channel['description'] }}</span></a>{% endfor %}</div></section>
+  <section class="panel"><h2>Direct chats</h2><div class="channel-list">{% for item in directs %}<a class="channel-item" href="{{ url_for('messenger.direct_chat', chat_id=item['id']) }}"><strong>{{ item['peer_name'] }}</strong><span>Private communication</span></a>{% endfor %}</div></section>
+  <section class="panel chat-panel wide"><div class="panel-head split-head"><div><h2>Channel conversation</h2><p>Messages, statuses, search and attachments.</p></div><form class="search-form" method="get"><input type="hidden" name="channel_id" value="{{ active_channel_id }}"><input name="q" value="{{ query }}" placeholder="Поиск по сообщениям"><button class="ghost-btn" type="submit">Search</button></form></div><div class="messages-box">{% for msg in messages %}<div class="msg {% if msg['sender_name'] == user['full_name'] %}me{% elif msg['kind'] == 'bot' %}bot{% endif %}"><div class="msg-meta"><strong>{{ msg['sender_name'] }}</strong><span>{{ msg['created_at'] }}</span></div><div class="msg-body">{{ msg['content'] }}</div>{% if msg['attachment_name'] %}<div class="attachment"><a target="_blank" rel="noopener noreferrer" href="{{ url_for('static', filename='uploads/' ~ msg['attachment_name']) }}">📎 {{ msg['attachment_name'] }}</a></div>{% endif %}<div class="msg-status">Status: {{ msg['status'] }}</div>{% if msg['user_id'] == user['id'] or user['role'] in ('admin', 'moderator') %}<div class="msg-actions">{% if msg['user_id'] == user['id'] %}<a href="{{ url_for('messenger.edit_message', message_id=msg['id']) }}">Edit</a>{% endif %}<form method="post" action="{{ url_for('messenger.delete_message', message_id=msg['id']) }}"><button type="submit">Delete</button></form></div>{% endif %}</div>{% endfor %}</div><form class="composer" method="post" enctype="multipart/form-data" action="{{ url_for('messenger.send_message') }}"><input type="hidden" name="channel_id" value="{{ active_channel_id }}"><textarea name="content" placeholder="Напишите сообщение или команду: /help /time /about /status"></textarea><input type="file" name="attachment"><button class="primary-btn" type="submit">Send</button></form></section>
+  <section class="panel"><h2>Members</h2><div class="member-list">{% for member in members %}<div class="member-item"><strong>{{ member['full_name'] }}</strong><span>{{ member['role'] }}</span></div>{% endfor %}</div></section>
+</div>
+{% endblock %}

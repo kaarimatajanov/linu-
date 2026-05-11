@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block header %}Analytics{% endblock %}
+{% block content %}<div class="three-col"><section class="panel"><h2>Messages by channel</h2><div class="table-like">{% for row in channel_stats %}<div class="row-card"><strong># {{ row['name'] }}</strong><em>{{ row['total'] }} messages</em></div>{% endfor %}</div></section><section class="panel"><h2>Users by role</h2><div class="table-like">{% for row in role_stats %}<div class="row-card"><strong>{{ row['role'] }}</strong><em>{{ row['total'] }} users</em></div>{% endfor %}</div></section><section class="panel"><h2>Statuses</h2><div class="table-like">{% for row in status_stats %}<div class="row-card"><strong>{{ row['status'] }}</strong><em>{{ row['total'] }} messages</em></div>{% endfor %}</div></section></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Moderation{% endblock %}
+{% block header %}Moderation queue{% endblock %}
+{% block content %}<section class="panel"><h2>Flagged messages</h2><div class="table-like">{% for item in items %}<div class="row-card vertical"><strong>{{ item['sender_name'] }}</strong><span>{{ item['content'] }}</span><small>{{ item['reason'] }} | {{ item['created_at'] }} | {{ item['status'] }}</small><form class="inline-actions" method="post"><input type="hidden" name="queue_id" value="{{ item['id'] }}"><button class="primary-btn" type="submit" name="action" value="approve">Approve</button><button class="ghost-btn" type="submit" name="action" value="reject">Reject</button></form></div>{% else %}<div class="row-card"><strong>No moderation alerts</strong><span>Queue is empty.</span></div>{% endfor %}</div></section>{% endblock %}
